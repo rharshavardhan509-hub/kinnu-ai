@@ -1,0 +1,12 @@
+KINNU AI — PHONE / TABLET INSTALL
+
+ANDROID (Chrome):
+1. Start KINNU on an HTTPS server or your PC on the same Wi-Fi.
+2. Open the KINNU URL in Chrome.
+3. Choose “Install app” / “Add to Home screen”.
+
+iPHONE / iPAD (Safari):
+1. Open the HTTPS KINNU URL.
+2. Share → Add to Home Screen.
+
+IMPORTANT: Localhost on your PC is not automatically reachable from another device. For phone access, either use the same Wi-Fi with the LAN launcher, or deploy KINNU behind HTTPS.

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="KINNU AI — your private, customizable personal AI">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/style.css">
+  <title>Kinnu — Personal AI</title>
+</head>
+<body>
+  <div id="auth" class="screen">
+    <div class="card auth-card">
+      <div class="brand brand-logo"><img src="/static/logo.svg" alt="KINNU AI"> </div>
+      <p class="sub">Your private personal AI — memory, research, files, voice and more.</p>
+      <input id="username" placeholder="Username" autocomplete="username">
+      <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+      <div class="row"><button id="loginBtn">Log in</button><button id="signupBtn" class="ghost">Create account</button></div>
+      <small id="authMsg"></small>
+      <button id="installBtn" class="ghost hidden">Install Kinnu</button>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand small brand-logo"><img src="/static/logo.svg" alt="KINNU AI"> </div>
+      <button id="newChat">＋ New chat</button>
+      <div class="section-title">Conversations</div>
+      <div id="conversationList" class="conversation-list"></div>
+      <div class="sidebar-bottom">
+        <button id="toolsBtn" class="ghost">🛠 Tools</button>
+        <button id="memoryBtn" class="ghost">🧠 Memory</button>
+        <button id="settingsBtn" class="ghost">⚙ Settings</button>
+        <button id="logoutBtn" class="ghost">Log out</button>
+      </div>
+    </aside>
+    <main class="main">
+      <header>
+        <div><strong id="welcome">KINNU AI</strong><span class="muted"> your personal AI</span></div>
+        <div class="header-actions">
+          <label class="toggle"><input id="webToggle" type="checkbox" checked><span>Web</span></label>
+          <button id="installTop" class="ghost hidden">Install</button>
+        </div>
+      </header>
+      <div id="statusBar" class="muted status-bar"></div>
+      <div id="messages" class="messages"></div>
+      <form id="chatForm" class="composer">
+        <div class="composer-tools">
+          <input id="fileInput" type="file" class="hidden" accept=".pdf,.docx,.xlsx,.txt,.md,.csv,.json,.py,.js,.ts,.html,.css,.c,.cpp,.h,.java,.png,.jpg,.jpeg,.webp">
+          <button id="attachBtn" type="button" class="iconbtn" title="Attach a document or image">📎</button>
+          <button id="micBtn" type="button" class="iconbtn" title="Voice input">🎙</button>
+        </div>
+        <textarea id="message" rows="1" placeholder="Message Kinnu..."></textarea>
+        <button id="sendBtn" type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <div id="memoryModal" class="modal hidden">
+    <div class="card modal-card">
+      <div class="modal-head"><h2>My memory</h2><button id="closeMemory">×</button></div>
+      <p class="muted">Only this account can read these memories.</p>
+      <div class="row"><input id="memoryInput" placeholder="Save something Kinnu should remember"><button id="saveMemory">Save</button></div>
+      <div id="memoryList"></div>
+    </div>
+  </div>
+
+  <div id="toolsModal" class="modal hidden">
+    <div class="card modal-card">
+      <div class="modal-head"><h2>Kinnu tools</h2><button id="closeTools">×</button></div>
+      <div class="tool-grid">
+        <button id="uploadDoc">📄 Analyze document</button>
+        <button id="uploadImage">🖼 Analyze image</button>
+        <button id="readUrl">🌐 Read website</button>
+        <button id="readOnion">🧅 Read onion site</button>
+        <button id="refreshKnowledge">🔄 Refresh knowledge</button>
+        <button id="showKnowledge">📚 View knowledge</button>
+      </div>
+      <div id="toolOutput" class="tool-output"></div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal hidden">
+    <div class="card modal-card">
+      <div class="modal-head"><h2>Settings</h2><button id="closeSettings">×</button></div>
+      <label><input id="setWeb" type="checkbox"> Web access</label>
+      <label><input id="setRefresh" type="checkbox"> Automatic knowledge refresh</label>
+      <label><input id="setVoice" type="checkbox"> Voice features</label>
+      <label><input id="setMemory" type="checkbox"> Long-term memory</label>
+      <p class="muted">Kinnu can use browser-installed app mode on supported phones and computers.</p>
+      <button id="saveSettings">Save settings</button>
+      <div id="settingsMsg" class="muted"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
